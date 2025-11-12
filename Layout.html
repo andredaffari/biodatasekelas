@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menu Halaman Profil • Tema Andre</title>
+
+  <!-- Font & Theme -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg: #0f1221;
+      --card: #141832;
+      --muted: #a3b0d7;
+      --text: #e7ecff;
+      --brand: #7c5cff;
+      --brand-2: #00e0c7;
+      --gold: #f6c453;
+      --ring: rgba(124, 92, 255, .35);
+      --shadow: 0 12px 40px rgba(6, 8, 20, .45);
+      --radius: 18px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 1200px at -20% -10%, rgba(124,92,255,.15), transparent 60%),
+        radial-gradient(1000px 1000px at 120% 10%, rgba(0,224,199,.12), transparent 55%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    .page{
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header{
+      position:relative;
+      background:
+        linear-gradient(135deg, rgba(124,92,255,.35), rgba(0,224,199,.35));
+      padding:20px clamp(16px, 4vw, 28px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+    }
+    header h1{
+      margin:0;
+      font-size: clamp(18px, 2.6vw, 28px);
+      letter-spacing:.2px;
+    }
+    header .subtitle{
+      opacity:.9; font-weight:400; font-size:14px;
+    }
+
+    main{
+      flex:1;
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap:20px;
+      padding:20px clamp(16px, 4vw, 28px);
+    }
+
+    .sidebar{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      overflow:auto;
+      max-height: calc(100dvh - 20px - 74px - 20px);
+    }
+
+    .search{
+      display:flex;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      background: rgba(20,24,50,.55);
+      border:1px solid rgba(255,255,255,.08);
+      font-size:14px;
+      color: var(--text);
+      outline: none;
+      width:100%;
+    }
+
+    .menu-title{
+      font-size:12px; letter-spacing:.3px; color: var(--muted);
+      margin-top:6px; margin-bottom:4px;
+    }
+
+    button.menu-item{
+      width:100%;
+      text-align:left;
+      padding:10px 12px;
+      border:none;
+      border-radius:12px;
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+      border:1px solid rgba(255,255,255,.06);
+    }
+    button.menu-item:hover{
+      background: rgba(255,255,255,.08);
+      transform: translateY(-1px);
+    }
+    button.menu-item.aktif{
+      background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,224,199,.18));
+      border-color: rgba(124,92,255,.35);
+      box-shadow: 0 0 0 3px var(--ring);
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    .foto-slot{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px;
+      border-radius:12px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .foto-slot:hover{
+      background: rgba(255,255,255,.08);
+      transform: translateY(-1px);
+    }
+    .foto-slot.aktif{
+      background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,224,199,.18));
+      border-color: rgba(124,92,255,.35);
+      box-shadow: 0 0 0 3px var(--ring);
+      transform: translateY(-1px) scale(1.01);
+    }
+    .foto-slot .thumb{
+      width:46px; height:46px; border-radius:10px; overflow:hidden; flex:0 0 auto;
+      border:1px solid rgba(255,255,255,.10);
+      background: var(--card);
+    }
+    .foto-slot .thumb img{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+    .foto-slot .info{
+      display:flex; flex-direction:column; line-height:1.3;
+    }
+    .foto-slot .info .title{
+      font-weight:700; font-size:14px; letter-spacing:.2px;
+    }
+    .foto-slot .info .sub{
+      font-size:12px; color:var(--muted);
+    }
+
+    .content{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:0;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .content-toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background: rgba(20,24,50,.35);
+    }
+    .content-toolbar .label{
+      font-size:14px; color: var(--muted);
+    }
+    .content-toolbar .badge{
+      padding:6px 10px; border-radius:10px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      font-size:12px;
+    }
+
+    iframe{
+      width:100%;
+      height: calc(100dvh - 220px);
+      border:none;
+      background: var(--card);
+    }
+
+    footer{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px clamp(16px, 4vw, 28px);
+      border-top:1px solid rgba(255,255,255,.08);
+      background: rgba(20,24,50,.35);
+      color: var(--muted);
+      font-size:12px;
+    }
+
+    .sidebar::-webkit-scrollbar,
+    body::-webkit-scrollbar{ width:8px; height:8px; }
+    .sidebar::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb{
+      background-color: rgba(255,255,255,.18);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 980px){
+      main{ grid-template-columns: 1fr; }
+      .sidebar{ max-height: none; }
+      iframe{ height: 60dvh; }
+    }
+
+    /* === Tombol Musik Ungu === */
+    #musicBtn {
+      position: fixed;
+      right: 755px;
+      top: 25%;
+      transform: translateY(-50%);
+      background: var(--brand);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(124, 92, 255, .45);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      z-index: 9999;
+    }
+    #musicBtn:hover {
+      background: #9d4edd;
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 0 16px rgba(157, 78, 221, .75);
+    }
+    #musicBtn:active { transform: translateY(-50%) scale(.98); }
+    @media (max-width: 420px){
+      #musicBtn { right: 10px; width: 30px; height: 30px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Biodata Mahasiswa Kelas E1 TI</h1>
+      <div class="subtitle">Universitas Muhammadiyah Sumatera Utara</div>
+    </header>
+
+    <main>
+      <aside class="sidebar" id="menu">
+        <div id="slotFoto" class="foto-slot" role="button" tabindex="0" aria-label="Lihat foto sekelas">
+          <div class="thumb">
+            <img src="sekelas.jpg" alt="Foto sekelas" />
+          </div>
+          <div class="info">
+            <span class="title">Foto Sekelas</span>
+            <span class="sub">Klik untuk pratinjau</span>
+          </div>
+        </div>
+
+        <div class="menu-title">DAFTAR PROFIL</div>
+        <input id="search" class="search" placeholder="Cari nama..." aria-label="Cari nama" />
+      </aside>
+
+      <section class="content">
+        <div class="content-toolbar">
+          <span class="label">Pratinjau Halaman</span>
+          <span class="badge" id="badgeNama">—</span>
+        </div>
+        <iframe id="frameKonten" title="Konten Profil"></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2025</span>
+      <span>•</span>
+      <span>UI berbasis palet Andre</span>
+    </footer>
+  </div>
+
+  <script>
+  const menu = document.getElementById("menu");
+  const frameKonten = document.getElementById("frameKonten");
+  const searchInput = document.getElementById("search");
+  const badgeNama = document.getElementById("badgeNama");
+  const slotFoto = document.getElementById("slotFoto");
+
+  const fotoSekelas = { nama: "Foto Sekelas", file: "sekelas.html" };
+
+  const daftarHalaman = [
+    { nama: "Ade Lidya Aprilia", file: "Ade.html" },
+    { nama: "Alif Fathar Syah Tanjung", file: "tanjung.html" },
+    { nama: "Andre Daffari Sinaga", file: "Andre.html" },
+    { nama: "Arya Aditya", file: "arya.html"},
+    { nama: "Bayu Aldy Prabowo", file: "aldyy.html" },
+    { nama: "Dava Aditya Perdana", file: "dava.html" },
+    { nama: "Emme Karunia Pinem", file: "Emme.html" },
+    { nama: "Erika Silfani", file: "erika.html" },
+    { nama: "Farhan Husaini Lubis", file: "farhan.html" },
+    { nama: "Hasanul Habib Fatra", file: "habib.html"},
+    { nama: "Ikhwan Hasyim Lubis", file: "ikhwann.html"},
+    { nama: "Imam Nahrowi Lubis", file: "imam2.html"},
+    { nama: "Ismi Putri Nasuha", file: "ismi.html"},
+    { nama: "Mir'atil Hayati", file: "mir.html" },
+    { nama: "Mhd Akbar Aditya Saragih", file: "akbar.html"},
+    { nama: "Mhd AryaSuta Sinaga", file: "uta.html" },
+    { nama: "Mhd Dwi Gemilang Syarif", file: "gilang.html"},
+    { nama: "Mhd Zaki Adva ", file: "Zaki.html"},
+    { nama: "Nararya Bintang Hariri", file: "Bintang.html"},
+    { nama: "Putri Hani Simanjuntak", file: "utii.html" },
+    { nama: "Qaulan Sadida Bukhari", file: "qaulan.html" },
+    { nama: "Rafid Muhammad", file: "rafid.html"},
+    { nama: "Rifqi Aunur Rahman", file: "Rifqia.html" },
+    { nama: "Rois Alparisi", file: "rois a.html"},
+    { nama: "Sultan Zacky Putra Sinaga", file: "sultan.html"},
+    { nama: "Sutomi Horas NST", file: "tomi.html"},
+    { nama: "Tajjana Maizlan", file: "Tajjana.html"},
+    { nama: "Vio Okta Diva Simangunsong", file: "vioo.html" }
+  ];
+
+  let tombolRefs = [];
+
+  function setAktif(buttonEl){
+    tombolRefs.forEach(b => b.classList.remove("aktif"));
+    slotFoto.classList.remove("aktif");
+    if (buttonEl){ buttonEl.classList.add("aktif"); }
+  }
+
+  function bukaDiIframe(item){
+    frameKonten.src = item.file;
+    badgeNama.textContent = item.nama;
+  }
+
+  function buatTombol(item){
+    const btn = document.createElement("button");
+    btn.className = "menu-item";
+    btn.textContent = item.nama;
+    btn.onclick = function() {
+      bukaDiIframe(item);
+      setAktif(btn);
+    };
+    return btn;
+  }
+
+  function renderMenu(filterText = ""){
+    tombolRefs.forEach(b => b.remove());
+    tombolRefs = [];
+    const frag = document.createDocumentFragment();
+    daftarHalaman
+      .filter(x => x.nama.toLowerCase().includes(filterText.toLowerCase()))
+      .forEach((item) => {
+        const btn = buatTombol(item);
+        frag.appendChild(btn);
+        tombolRefs.push(btn);
+      });
+    menu.appendChild(frag);
+  }
+
+  function bukaFotoSekelas(){
+    frameKonten.src = fotoSekelas.file;
+    badgeNama.textContent = fotoSekelas.nama;
+    setAktif(slotFoto);
+  }
+
+  slotFoto.addEventListener("click", bukaFotoSekelas);
+  slotFoto.addEventListener("keypress", (e)=>{
+    if(e.key === "Enter" || e.key === " "){ bukaFotoSekelas(); }
+  });
+
+  renderMenu();
+  bukaFotoSekelas();
+
+  searchInput.addEventListener("input", (e)=>{
+    renderMenu(e.target.value || "");
+    if (tombolRefs[0]){
+      tombolRefs[0].click();
+    } else {
+      frameKonten.removeAttribute("src");
+      badgeNama.textContent = "—";
+      setAktif(null);
+    }
+  });
+  </script>
+
+  <!-- 🔊 Tombol Musik Ungu -->
+  <button id="musicBtn" aria-label="Play musik">▶</button>
+  <audio id="myAudio" src="lagu.mp3" preload="none"></audio>
+
+  <script>
+  (function(){
+    const btn = document.getElementById('musicBtn');
+    const audio = document.getElementById('myAudio');
+    let isPlaying = false;
+
+    
+  // Saat siap diputar, mulai dari menit tertentu
+  audio.addEventListener('loadedmetadata', () => {
+    audio.currentTime = 104; // mulai dari 1 menit 30 detik
+  });
+
+  // Fade-in dan sinkron UI
+  function fadeIn() {
+    audio.muted = false;
+    audio.volume = 0;
+    const id = setInterval(() => {
+      if (audio.paused) return clearInterval(id);
+      audio.volume = Math.min(1, audio.volume + 0.1);
+      if (audio.volume >= 1) clearInterval(id);
+    }, 100);
+  }
+
+  // Autoplay langsung, tapi jika diblokir tunggu klik pertama
+  document.addEventListener('click', function handler() {
+    if (audio.paused) {
+      audio.play().then(() => fadeIn());
+    }
+    document.removeEventListener('click', handler);
+  }, { once: true });
+
+  // Event sinkron tombol
+  function syncUI() {
+    btn.textContent = audio.paused ? '▶' : '⏸';
+  }
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) audio.play(); else audio.pause();
+  });
+
+  audio.addEventListener('play',  syncUI);
+  audio.addEventListener('pause', syncUI);
+  audio.addEventListener('ended', syncUI);
+
+  // Kalau autoplay berhasil, fade-in dan ubah tombol
+  audio.addEventListener('canplay', () => {
+    if (!audio.paused) fadeIn();
+    syncUI();
+  });
+
+  syncUI();
+})();
+</script>
+</body>
+</html>

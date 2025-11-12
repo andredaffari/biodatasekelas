@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Foto Sekelas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <style>
+    :root{
+      --bg:#0f1221; --muted:#a3b0d7;
+    }
+    html, body{
+      margin:0; height:100%;
+      overflow:hidden;               /* kunci: tidak bisa scroll */
+      background: var(--bg);
+      display:flex; align-items:center; justify-content:center;
+      touch-action:none;             /* blokir pan/pinch gesture */
+      overscroll-behavior:none;
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:white;
+    }
+    .wrap{ text-align:center; }
+    img{
+      max-width:90vw; max-height:82vh;
+      border-radius:16px;
+      box-shadow:0 10px 40px rgba(0,0,0,.6);
+      -webkit-user-drag:none; user-select:none; pointer-events:none; /* cegah drag/seleksi */
+    }
+    .caption{
+      margin-top:12px; font-size:14px; color:var(--muted);
+      letter-spacing:.2px;
+    }
+  </style>
+  <script>
+    addEventListener('wheel', e => e.preventDefault(), {passive:false});     // blokir zoom via ctrl+scroll
+    addEventListener('touchmove', e => e.preventDefault(), {passive:false}); // blokir geser
+  </script>
+</head>
+<body>
+  <!-- ganti src ke lokasi fotomu -->
+  <div class="wrap">
+    <img src="sekelas.jpg" alt="Foto Sekelas">
+    <div class="caption">Foto sekelas • 2025</div>
+  </div>
+</body>
+</html>
